@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Júlio Cesar Gonçalves — Perito Contábil e Fiscal</title>
+<meta name="description" content="Júlio Cesar Gonçalves — Contador, Perito Contábil e Fiscal. Apuração de impostos, obrigações acessórias, balanços, perícia e gestão administrativo-financeira. Barrinha/SP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<style>
+:root{
+  --ink:#0c0820; --ink-2:#1b1238; --muted:#5b6478; --slate:#475569;
+  --paper:#ffffff; --soft:#faf7ff; --line:rgba(15,23,42,.10);
+  --purple:#7c3aed; --purple-2:#9333ea; --pink:#ec4899; --indigo:#4338ca;
+  --accent:#fbbf24; --green:#10b981;
+  --grad:linear-gradient(135deg,#7c3aed 0%,#ec4899 100%);
+  --r-sm:14px; --r-md:20px; --r-lg:28px; --r-pill:999px;
+  --shadow-soft:0 12px 38px rgba(15,23,42,.07);
+  --shadow-med:0 22px 60px rgba(15,23,42,.12);
+  --shadow-hard:0 34px 90px rgba(12,8,32,.22);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Montserrat","Montserrat Fallback",Arial,sans-serif;
+  font-weight:400;color:var(--ink);background:var(--paper);
+  font-size:19.2px;line-height:1.5;overflow-x:hidden;
+}
+h1,h2,h3,h4{font-weight:800}
+h1{font-size:clamp(40px,7vw,76px);line-height:.96;letter-spacing:-.055em}
+h2{font-size:clamp(32px,5vw,57.6px);line-height:1.02;letter-spacing:-.05em}
+h3{font-size:22px;line-height:1.5;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+.wrap{padding:0 clamp(20px,5vw,72px)}
+section{padding:88px 0}
+.eyebrow{font-size:14px;font-weight:800;line-height:21px;letter-spacing:.04em;text-transform:uppercase}
+
+/* ---------- progress bar ---------- */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:120;transition:width .1s linear}
+
+/* ---------- nav ---------- */
+nav{
+  position:fixed;top:0;left:0;right:0;height:80px;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(255,255,255,.96);backdrop-filter:blur(12px);
+  box-shadow:0 1px 3px rgba(0,0,0,.06);
+  transform:translateY(-100%);transition:transform .5s cubic-bezier(.2,.8,.2,1);
+}
+nav.show{transform:translateY(0)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.02em;font-size:18px}
+.brand .mark{
+  width:40px;height:40px;border-radius:14px;background:var(--grad);
+  display:grid;place-items:center;color:#fff;font-size:18px;
+  box-shadow:0 8px 22px rgba(124,58,237,.34)
+}
+.navlinks{display:flex;align-items:center;gap:30px;font-size:16px}
+.navlinks a{position:relative;padding:4px 0;transition:color .25s}
+.navlinks a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--grad);transition:width .3s}
+.navlinks a:hover::after{width:100%}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px;
+  border-radius:var(--r-sm);font-weight:800;font-size:15px;border:0;cursor:pointer;
+  transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s
+}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 18px 44px rgba(124,58,237,.34)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 24px 56px rgba(124,58,237,.45)}
+.btn-wa{background:linear-gradient(135deg,#25d366,#128c7e);color:#fff;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.25)}
+.btn-wa:hover{transform:translateY(-3px)}
+.btn-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.28)}
+.btn-ghost:hover{background:rgba(255,255,255,.08);transform:translateY(-3px)}
+.burger{display:none;font-size:26px;background:none;border:0;cursor:pointer;color:var(--ink)}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;min-height:100vh;background:var(--ink);color:#fff;
+  display:flex;align-items:center;padding:120px 0 88px;overflow:hidden
+}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;pointer-events:none}
+.orb.a{width:520px;height:520px;background:#7c3aed;top:-140px;left:-120px;animation:float1 18s ease-in-out infinite}
+.orb.b{width:420px;height:420px;background:#ec4899;bottom:-120px;right:-80px;animation:float2 22s ease-in-out infinite}
+.orb.c{width:340px;height:340px;background:#4338ca;top:40%;right:22%;animation:float1 26s ease-in-out infinite reverse}
+@keyframes float1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(60px,50px) scale(1.12)}}
+@keyframes float2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-70px,-40px) scale(1.08)}}
+.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.25fr .85fr;gap:56px;align-items:center;width:100%}
+.badge{
+  display:inline-flex;align-items:center;gap:8px;border-radius:var(--r-pill);
+  padding:8px 16px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#f4f1ff
+}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:19.2px;line-height:1.5;color:#cfc9e6;max-width:640px;margin:26px 0 34px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px}
+.glass{
+  border:1px solid rgba(255,255,255,.12);border-radius:var(--r-lg);padding:30px;
+  box-shadow:0 28px 64px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.06)
+}
+.idcard .row{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.09);font-size:15px}
+.idcard .row:last-child{border-bottom:0}
+.idcard .k{color:#a99fd0;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+.idcard .v{font-weight:800;text-align:right}
+.scrollcue{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:3;color:#a99fd0;font-size:24px;animation:bob 2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,10px)}}
+
+/* ---------- stats ---------- */
+.stats{background:var(--ink-2);color:#fff;padding:56px 0}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center}
+.stat .n{font-size:clamp(36px,4.5vw,54px);font-weight:800;letter-spacing:-.05em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .l{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#b9b0dd;margin-top:6px}
+
+/* ---------- generic sections ---------- */
+.sec-soft{background:var(--soft)}
+.sec-head{max-width:760px;margin-bottom:52px}
+.sec-head .eyebrow{color:var(--purple);margin-bottom:14px;display:block}
+.sec-head p{color:var(--muted);font-size:19.2px;margin-top:18px}
+
+/* cards */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+.card{
+  background:#fff;border-radius:var(--r-lg);padding:30px;border:1px solid var(--line);
+  box-shadow:var(--shadow-soft);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;
+  position:relative;overflow:hidden
+}
+.card:hover{transform:translateY(-8px);box-shadow:var(--shadow-med)}
+.card h3{margin:18px 0 10px}
+.card p{font-size:16px;color:var(--muted)}
+.chip{
+  width:58px;height:58px;border-radius:18px;display:grid;place-items:center;
+  color:#fff;font-size:26px;box-shadow:var(--shadow-soft)
+}
+.c-pericia{background:linear-gradient(135deg,#7c3aed,#9333ea)}
+.c-fiscal{background:linear-gradient(135deg,#f59e0b,#ea580c)}
+.c-contabil{background:linear-gradient(135deg,#06b6d4,#2563eb)}
+.c-gestao{background:linear-gradient(135deg,#4f46e5,#4338ca)}
+.c-dados{background:linear-gradient(135deg,#10b981,#14b8a6)}
+.c-fatur{background:linear-gradient(135deg,#16a34a,#0d9488)}
+
+/* timeline */
+.tl{position:relative;padding-left:44px}
+.tl::before{content:"";position:absolute;left:14px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,#7c3aed,#ec4899)}
+.tl-item{position:relative;margin-bottom:26px}
+.tl-item::before{
+  content:"";position:absolute;left:-37px;top:26px;width:16px;height:16px;border-radius:50%;
+  background:#fff;border:3px solid var(--purple);box-shadow:0 0 0 5px rgba(124,58,237,.14)
+}
+.tl-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:28px;box-shadow:var(--shadow-soft);transition:transform .35s,box-shadow .35s}
+.tl-card:hover{transform:translateX(8px);box-shadow:var(--shadow-med)}
+.tl-per{display:inline-block;border-radius:var(--r-pill);padding:6px 14px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;background:rgba(124,58,237,.10);color:var(--purple);margin-bottom:12px}
+.tl-card h3{margin-bottom:4px}
+.tl-role{font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--pink);margin-bottom:12px}
+.tl-card p,.tl-card li{font-size:16px;color:var(--muted)}
+.tl-card ul{margin:8px 0 0 20px}
+.tl-card li{margin-bottom:6px}
+
+/* formação / skills */
+.list-clean{list-style:none;display:grid;gap:14px}
+.list-clean li{display:flex;gap:14px;align-items:flex-start;font-size:16px;color:var(--slate)}
+.list-clean i{color:var(--purple);font-size:20px;line-height:1.35;flex:0 0 auto}
+
+/* barras de competência */
+.skill{margin-bottom:22px}
+.skill .top{display:flex;justify-content:space-between;font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
+.bar{height:10px;border-radius:var(--r-pill);background:rgba(15,23,42,.08);overflow:hidden}
+.bar span{display:block;height:100%;width:0;border-radius:var(--r-pill);background:var(--grad);transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+
+/* contato */
+.contact{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.contact .orb.d{width:480px;height:480px;background:#7c3aed;top:-160px;right:-120px;opacity:.4;animation:float2 20s ease-in-out infinite}
+.contact-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.contact p{color:#cfc9e6;margin:20px 0 32px;max-width:560px}
+.ci{display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.09)}
+.ci:last-child{border-bottom:0}
+.ci .chip{width:48px;height:48px;border-radius:16px;font-size:20px;flex:0 0 auto}
+.ci .k{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#a99fd0}
+.ci .v{font-weight:800;font-size:17px}
+
+footer{background:var(--ink);color:#8f86b8;padding:36px 0;border-top:1px solid rgba(255,255,255,.08);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* ---------- notícias ---------- */
+.news-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.news-card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;
+  box-shadow:var(--shadow-soft);display:flex;flex-direction:column;min-height:300px;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;
+  opacity:0;transform:translateY(26px);animation:newsIn .7s cubic-bezier(.2,.8,.2,1) forwards
+}
+@keyframes newsIn{to{opacity:1;transform:none}}
+.news-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-med)}
+.news-thumb{height:158px;background:var(--grad);position:relative;overflow:hidden;flex:0 0 auto}
+.news-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.news-card:hover .news-thumb img{transform:scale(1.07)}
+.news-thumb .ph{position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.85);font-size:38px}
+.news-body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.news-tag{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;border-radius:var(--r-pill);
+  padding:5px 12px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;
+  background:rgba(124,58,237,.10);color:var(--purple)}
+.news-body h3{font-size:17px;line-height:1.35;letter-spacing:-.01em}
+.news-body p{font-size:14px;color:var(--muted);line-height:1.5}
+.news-more{margin-top:auto;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;
+  color:var(--purple);display:inline-flex;align-items:center;gap:7px}
+.news-card:hover .news-more i{transform:translateX(4px)}
+.news-more i{transition:transform .3s}
+.news-card.skel{animation:none;opacity:1;transform:none;
+  background:linear-gradient(100deg,#f2eefb 30%,#ffffff 50%,#f2eefb 70%);
+  background-size:220% 100%;animation:shimmer 1.4s linear infinite;border-color:transparent}
+@keyframes shimmer{to{background-position:-120% 0}}
+
+/* fab whatsapp */
+.fab{position:fixed;right:22px;bottom:22px;z-index:110;width:58px;height:58px;border-radius:50%;
+  background:linear-gradient(135deg,#25d366,#128c7e);color:#fff;display:grid;place-items:center;font-size:28px;
+  box-shadow:0 10px 30px rgba(0,0,0,.3);transform:scale(0);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.fab.show{transform:scale(1)}
+.fab:hover{transform:scale(1.1)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:980px){
+  .hero-inner,.contact-grid{grid-template-columns:1fr}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .navlinks{position:fixed;top:80px;left:0;right:0;flex-direction:column;background:rgba(255,255,255,.98);
+    padding:24px;gap:18px;box-shadow:var(--shadow-soft);display:none}
+  .navlinks.open{display:flex}
+  .navlinks .btn{display:none}
+  .burger{display:block}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<nav id="nav" class="wrap">
+  <a class="brand" href="#topo"><span class="mark"><i class="bi bi-calculator"></i></span>Júlio C. Gonçalves</a>
+  <div class="navlinks" id="navlinks">
+    <a href="#atuacao">Atuação</a>
+    <a href="#trajetoria">Trajetória</a>
+    <a href="#formacao">Formação</a>
+    <a href="#competencias">Competências</a>
+    <a href="#contato">Contato</a>
+    <a href="#noticias">Notícias</a>
+    <a class="btn btn-primary" href="https://wa.me/5516991957121" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i>Falar agora</a>
+  </div>
+  <button class="burger" id="burger" aria-label="Menu"><i class="bi bi-list"></i></button>
+</nav>
+
+<!-- HERO -->
+<header class="hero wrap" id="topo">
+  <canvas id="net"></canvas>
+  <div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
+  <div class="hero-inner">
+    <div>
+      <span class="badge rv"><i class="bi bi-patch-check-fill"></i> Perito Contábil &amp; Fiscal</span>
+      <h1 class="rv" style="margin-top:22px">Perícia contábil<br>e fiscal com<br><span class="grad-text">rigor técnico</span></h1>
+      <p class="lead rv">Contador com mais de 30 anos de vivência em indústria, sucroenergético e prestação de serviços. Apuração de impostos, obrigações acessórias, balanços, centros de custo e gestão administrativo-financeira — do laboratório ao balanço patrimonial.</p>
+      <div class="hero-cta rv">
+        <a class="btn btn-wa" href="https://wa.me/5516991957121" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i>WhatsApp (16) 9 9195-7121</a>
+        <a class="btn btn-ghost" href="#trajetoria">Ver trajetória</a>
+      </div>
+    </div>
+    <div class="glass idcard rv">
+      <div class="row"><span class="k">Nome</span><span class="v">Júlio Cesar Gonçalves</span></div>
+      <div class="row"><span class="k">Nacionalidade</span><span class="v">Brasileiro</span></div>
+      <div class="row"><span class="k">Estado civil</span><span class="v">Casado</span></div>
+      <div class="row"><span class="k">Idade</span><span class="v">49 anos</span></div>
+      <div class="row"><span class="k">Cidade</span><span class="v">Barrinha – SP</span></div>
+      <div class="row"><span class="k">CEP</span><span class="v">14860-000</span></div>
+      <div class="row"><span class="k">Mobilidade</span><span class="v">Região e mudança</span></div>
+    </div>
+  </div>
+  <a class="scrollcue" href="#numeros" aria-label="Rolar"><i class="bi bi-chevron-double-down"></i></a>
+</header>
+
+<!-- STATS -->
+<section class="stats wrap" id="numeros" style="padding:56px clamp(20px,5vw,72px)">
+  <div class="stats-grid">
+    <div class="stat rv"><div class="n" data-count="35" data-suf="+">0</div><div class="l">Anos de carreira</div></div>
+    <div class="stat rv"><div class="n" data-count="10" data-suf=" anos">0</div><div class="l">Como contador/gestor</div></div>
+    <div class="stat rv"><div class="n" data-count="4" data-suf="">0</div><div class="l">Áreas sob gestão</div></div>
+    <div class="stat rv"><div class="n" data-count="9001" data-suf="">0</div><div class="l">RD implantação ISO</div></div>
+  </div>
+</section>
+
+<!-- ATUAÇÃO -->
+<section class="wrap" id="atuacao">
+  <div class="sec-head rv">
+    <span class="eyebrow">Áreas de atuação</span>
+    <h2>O que eu entrego</h2>
+    <p>Atuação técnica construída na prática de fábrica, usina e escritório — não apenas no papel.</p>
+  </div>
+  <div class="grid-3">
+    <div class="card rv"><div class="chip c-pericia"><i class="bi bi-search"></i></div>
+      <h3>Perícia Contábil</h3>
+      <p>Análise de documentação contábil e fiscal, verificação de escrituração, apuração de valores e elaboração de laudos técnicos com base na documentação apresentada.</p></div>
+    <div class="card rv"><div class="chip c-fiscal"><i class="bi bi-receipt"></i></div>
+      <h3>Fiscal &amp; Tributário</h3>
+      <p>Apuração de impostos, obrigações acessórias, lançamentos de ISS municipais via internet e conferência de NF-e.</p></div>
+    <div class="card rv"><div class="chip c-contabil"><i class="bi bi-journal-text"></i></div>
+      <h3>Contabilidade</h3>
+      <p>Balancetes, Balanço Patrimonial, Balanço Financeiro, livro caixa e fechamentos periódicos.</p></div>
+    <div class="card rv"><div class="chip c-gestao"><i class="bi bi-diagram-3"></i></div>
+      <h3>Gestão Administrativa</h3>
+      <p>Gestão integrada de Fiscal, Contábil, Financeiro e RH; representante da direção na implantação da ISO 9001.</p></div>
+    <div class="card rv"><div class="chip c-dados"><i class="bi bi-graph-up-arrow"></i></div>
+      <h3>Custos &amp; Fluxo de Caixa</h3>
+      <p>Estruturação e melhoria de centros de custo, fluxo de caixa e relatórios gerenciais de apoio à decisão.</p></div>
+    <div class="card rv"><div class="chip c-fatur"><i class="bi bi-truck"></i></div>
+      <h3>Faturamento &amp; Expedição</h3>
+      <p>Emissão de NF-e, controle de carregamento, check-list de transporte e conferência de pedidos em larga escala.</p></div>
+  </div>
+</section>
+
+<!-- TRAJETÓRIA -->
+<section class="wrap sec-soft" id="trajetoria">
+  <div class="sec-head rv">
+    <span class="eyebrow">Trajetória profissional</span>
+    <h2>Da usina ao balanço</h2>
+    <p>Três décadas atravessando laboratório, balança, expedição, administrativo e, por fim, a responsabilidade contábil integral.</p>
+  </div>
+  <div class="tl">
+    <div class="tl-item rv"><div class="tl-card">
+      <span class="tl-per">Maio/2010 – Out/2019</span>
+      <h3>DJ Equipamentos Industriais EIRELI</h3>
+      <div class="tl-role">Contador · Gerente Administrativo/Financeiro</div>
+      <ul>
+        <li>Gestor das áreas Fiscal, Contábil, Financeiro e Recursos Humanos.</li>
+        <li>RD (Representante da Direção) na implantação da ISO 9001.</li>
+        <li>Responsável por toda a área contábil: apuração de impostos, balancetes, Balanço Patrimonial e Balanço Financeiro.</li>
+        <li>Estratégias de melhoria de centros de custo, fluxo de caixa e obrigações acessórias.</li>
+      </ul>
+    </div></div>
+
+    <div class="tl-item rv"><div class="tl-card">
+      <span class="tl-per">Abr/2005 – Set/2009</span>
+      <h3>Santelisa Vale Bioenergia S/A — Unidade Santa Elisa</h3>
+      <div class="tl-role">Faturista · Expedição e Faturamento</div>
+      <ul>
+        <li>Emissão de NF-e de vendas de açúcar, álcool, mudas de cana, energia, imobilizado, peças e materiais usados.</li>
+        <li>Notas fiscais de simples remessa para equipamentos em manutenção externa.</li>
+        <li>Check-list: atendimento a motoristas, transportadoras, clientes e representantes; saldo de pedidos e ordens de carregamento.</li>
+        <li>Vistoria de veículos conforme NBR ISO 9001:2000 e controle do fluxo de caminhões nos pontos de carregamento.</li>
+        <li>Relatórios gerenciais, cálculos em Excel e organização de arquivos.</li>
+      </ul>
+    </div></div>
+
+    <div class="tl-item rv"><div class="tl-card">
+      <span class="tl-per">Set/2006</span>
+      <h3>DJ Montagens Industriais — Barrinha/SP</h3>
+      <div class="tl-role">Administrativo (período vespertino)</div>
+      <ul>
+        <li>Departamento pessoal, compras, controle de estoques.</li>
+        <li>Contas a pagar, contas a receber e cálculo de horas de funcionários.</li>
+      </ul>
+    </div></div>
+
+    <div class="tl-item rv"><div class="tl-card">
+      <span class="tl-per">Jun/2000 – Jan/2005</span>
+      <h3>Nova Safra Transportes e Serviços Agrícolas — Jaboticabal/SP</h3>
+      <div class="tl-role">Administrativo</div>
+      <ul>
+        <li>Controle de produção agrícola (colheitadeiras) e planilhas de combustível de frota.</li>
+        <li>Levantamento e controle patrimonial; organização de arquivos e atendimento (PABX).</li>
+        <li>Departamento pessoal: folha de pagamento, cálculo de horas e documentação de funcionários.</li>
+        <li>Contabilidade: lançamento de Livro Caixa.</li>
+      </ul>
+    </div></div>
+
+    <div class="tl-item rv"><div class="tl-card">
+      <span class="tl-per">Abr/1991 – Jun/2000</span>
+      <h3>Usina São Geraldo / Cia. Energética Santa Elisa — Sertãozinho/SP</h3>
+      <div class="tl-role">Analista de Laboratório · Balança</div>
+      <ul>
+        <li>1991–1998: analista de laboratório (cana) e laboratório central — análise de açúcar, caldos, caldeira e álcool.</li>
+        <li>1998: após a fusão que originou a Cia. Energética Santa Elisa, atuação na balança (pesagem de cana e diversos).</li>
+      </ul>
+    </div></div>
+  </div>
+</section>
+
+<!-- FORMAÇÃO -->
+<section class="wrap" id="formacao">
+  <div class="sec-head rv">
+    <span class="eyebrow">Formação e cursos</span>
+    <h2>Base acadêmica</h2>
+  </div>
+  <div class="grid-2">
+    <div class="card rv"><div class="chip c-contabil"><i class="bi bi-mortarboard"></i></div>
+      <h3>Formação escolar</h3>
+      <ul class="list-clean" style="margin-top:16px">
+        <li><i class="bi bi-check-circle-fill"></i><span>Ensino Médio Completo — E.E.P.S.G. “Professor José Luiz de Siqueira”</span></li>
+        <li><i class="bi bi-check-circle-fill"></i><span>Ciências Contábeis — Faculdade Anhanguera de Sertãozinho</span></li>
+        <li><i class="bi bi-check-circle-fill"></i><span>Educação Física (Licenciatura) — Faculdade Moura Lacerda, Jaboticabal</span></li>
+        <li><i class="bi bi-arrow-repeat"></i><span>Educação Física (Bacharelado) — Faculdade Moura Lacerda, Jaboticabal · cursando</span></li>
+      </ul>
+    </div>
+    <div class="card rv"><div class="chip c-gestao"><i class="bi bi-pc-display"></i></div>
+      <h3>Cursos e sistemas</h3>
+      <ul class="list-clean" style="margin-top:16px">
+        <li><i class="bi bi-dot"></i><span>MS Office — Word, Excel e PowerPoint</span></li>
+        <li><i class="bi bi-dot"></i><span>MS Project</span></li>
+        <li><i class="bi bi-dot"></i><span>Sistema FBS — ERP de gestão totalmente integrado (Contabilidade, Fiscal, Folha, Financeiro)</span></li>
+        <li><i class="bi bi-dot"></i><span>Sistema Folhamatic — Contabilidade, Fiscal e Folha de Pagamento</span></li>
+        <li><i class="bi bi-dot"></i><span>Apuração de impostos e obrigações acessórias</span></li>
+        <li><i class="bi bi-dot"></i><span>Lançamentos de ISS municipais via internet</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- COMPETÊNCIAS -->
+<section class="wrap sec-soft" id="competencias">
+  <div class="sec-head rv">
+    <span class="eyebrow">Competências</span>
+    <h2>Domínio técnico</h2>
+  </div>
+  <div class="grid-2">
+    <div class="card rv">
+      <div class="skill"><div class="top"><span>Contabilidade e balanços</span><span>95%</span></div><div class="bar"><span data-w="95"></span></div></div>
+      <div class="skill"><div class="top"><span>Fiscal e obrigações acessórias</span><span>92%</span></div><div class="bar"><span data-w="92"></span></div></div>
+      <div class="skill"><div class="top"><span>ERP FBS / Folhamatic</span><span>90%</span></div><div class="bar"><span data-w="90"></span></div></div>
+      <div class="skill" style="margin-bottom:0"><div class="top"><span>Excel e relatórios gerenciais</span><span>88%</span></div><div class="bar"><span data-w="88"></span></div></div>
+    </div>
+    <div class="card rv">
+      <div class="skill"><div class="top"><span>Departamento pessoal / folha</span><span>85%</span></div><div class="bar"><span data-w="85"></span></div></div>
+      <div class="skill"><div class="top"><span>Faturamento e NF-e</span><span>90%</span></div><div class="bar"><span data-w="90"></span></div></div>
+      <div class="skill"><div class="top"><span>Gestão financeira e custos</span><span>88%</span></div><div class="bar"><span data-w="88"></span></div></div>
+      <div class="skill" style="margin-bottom:0"><div class="top"><span>Qualidade / ISO 9001</span><span>80%</span></div><div class="bar"><span data-w="80"></span></div></div>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-top:26px">
+    <div class="card rv"><div class="chip c-dados"><i class="bi bi-person-check"></i></div>
+      <h3>Perfil profissional</h3>
+      <ul class="list-clean" style="margin-top:16px">
+        <li><i class="bi bi-check2"></i><span>Organizado na questão de ambiente de trabalho e atencioso com as pessoas.</span></li>
+        <li><i class="bi bi-check2"></i><span>Facilidade de trabalhar em equipe e dinamismo nas tarefas.</span></li>
+        <li><i class="bi bi-check2"></i><span>Disponibilidade para se locomover para cidades vizinhas e, se possível, mudança de cidade ou estado.</span></li>
+      </ul>
+    </div>
+    <div class="card rv"><div class="chip c-fiscal"><i class="bi bi-people"></i></div>
+      <h3>Referências pessoais e profissionais</h3>
+      <ul class="list-clean" style="margin-top:16px">
+        <li><i class="bi bi-telephone"></i><span><b>Leandro Guatelli</b> (Frasmil) — (16) 9 9156-0410</span></li>
+        <li><i class="bi bi-telephone"></i><span><b>Douglas Aparecido Pavam</b> — (16) 3943-1901 · (16) 9 9228-5621</span></li>
+        <li><i class="bi bi-telephone"></i><span><b>Newton Toshio Koba</b> — (16) 9 9773-0472 · (16) 3202-1998</span></li>
+        <li><i class="bi bi-telephone"></i><span><b>Sandra Regina Spindola</b> — (16) 9 8129-4499</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="wrap contact" id="contato">
+  <div class="orb d"></div>
+  <div class="contact-grid">
+    <div>
+      <span class="eyebrow rv" style="color:#c8bdf5">Contato</span>
+      <h2 class="rv" style="margin-top:14px">Vamos <span class="grad-text">conversar</span></h2>
+      <p class="rv">Perícia contábil, análise fiscal, estruturação contábil ou gestão administrativo-financeira. Chame no WhatsApp — respondo direto.</p>
+      <a class="btn btn-wa rv" href="https://wa.me/5516991957121" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i>Chamar no WhatsApp</a>
+    </div>
+    <div class="glass rv">
+      <div class="ci"><div class="chip c-fatur"><i class="bi bi-whatsapp"></i></div>
+        <div><div class="k">Celular / WhatsApp</div><div class="v">(16) 9 9195-7121</div></div></div>
+      <div class="ci"><div class="chip c-pericia"><i class="bi bi-geo-alt"></i></div>
+        <div><div class="k">Localização</div><div class="v">Barrinha – SP · 14860-000</div></div></div>
+      <div class="ci"><div class="chip c-gestao"><i class="bi bi-clock"></i></div>
+        <div><div class="k">Atendimento</div><div class="v">Segunda a sexta, horário comercial</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- NOTÍCIAS -->
+<section class="wrap sec-soft" id="noticias">
+  <div class="sec-head rv" style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;max-width:none;flex-wrap:wrap">
+    <div style="max-width:760px">
+      <span class="eyebrow">Cultura</span>
+      <h2>Notícias do dia</h2>
+      <p>As cinco últimas manchetes de cultura, atualizadas automaticamente via Notícias ao Minuto.</p>
+    </div>
+    <a class="btn btn-primary" href="https://www.noticiasaominuto.com.br/cultura" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i>Ver todas</a>
+  </div>
+
+  <div class="news-grid" id="news-grid">
+<!-- NEWS:START -->
+    <article class="news-card" style="grid-column:1/-1;min-height:0">
+      <div class="news-body">
+        <span class="news-tag"><i class="bi bi-hourglass-split"></i>Aguardando</span>
+        <h3>Notícias ainda não carregadas</h3>
+        <p>Execute <code>atualizar-noticias.ps1</code> ou aguarde a atualização automática das 09:00.</p>
+      </div>
+    </article>
+<!-- NEWS:END -->
+  </div>
+  <p id="news-status" style="font-size:14px;color:var(--muted);margin-top:22px">
+    Fonte: Notícias ao Minuto · Atualização automática diária às 09:00 ·
+    <span id="news-updated"><!-- NEWS:TIME -->nunca atualizado<!-- /NEWS:TIME --></span>
+  </p>
+</section>
+
+<footer class="wrap">
+  <span>© <span id="ano"></span> Júlio Cesar Gonçalves — Contador · Perito Contábil e Fiscal</span>
+  <span>Barrinha – SP</span>
+</footer>
+
+<a class="fab" id="fab" href="https://wa.me/5516991957121" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+
+<script>
+document.getElementById('ano').textContent = new Date().getFullYear();
+
+/* nav aparece + progresso */
+const nav=document.getElementById('nav'), fab=document.getElementById('fab'), prog=document.getElementById('progress');
+function onScroll(){
+  const y=window.scrollY;
+  nav.classList.toggle('show', y>120);
+  fab.classList.toggle('show', y>400);
+  const h=document.documentElement.scrollHeight-window.innerHeight;
+  prog.style.width=(h>0? (y/h)*100 : 0)+'%';
+}
+window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+/* menu mobile */
+const burger=document.getElementById('burger'), links=document.getElementById('navlinks');
+burger.addEventListener('click',()=>links.classList.toggle('open'));
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+
+/* reveal on scroll */
+const io=new IntersectionObserver((es)=>{
+  es.forEach((e,i)=>{ if(e.isIntersecting){ setTimeout(()=>e.target.classList.add('in'), (i%6)*90); io.unobserve(e.target);} });
+},{threshold:.14, rootMargin:'0px 0px -60px 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* contadores */
+const cio=new IntersectionObserver((es)=>{
+  es.forEach(e=>{ if(!e.isIntersecting) return; cio.unobserve(e.target);
+    const el=e.target, end=+el.dataset.count, suf=el.dataset.suf||''; let t0=null;
+    const step=(t)=>{ if(!t0)t0=t; const p=Math.min((t-t0)/1400,1);
+      el.textContent=Math.round(end*(1-Math.pow(1-p,3)))+suf;
+      if(p<1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+},{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+
+/* barras */
+const bio=new IntersectionObserver((es)=>{
+  es.forEach(e=>{ if(!e.isIntersecting) return; bio.unobserve(e.target);
+    e.target.style.width=e.target.dataset.w+'%'; });
+},{threshold:.6});
+document.querySelectorAll('.bar span').forEach(el=>bio.observe(el));
+
+/* rede de partículas no hero */
+(function(){
+  const c=document.getElementById('net'); if(!c) return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const ctx=c.getContext('2d'); let w,h,pts,raf;
+  const N=()=> window.innerWidth<760 ? 34 : 72;
+  function size(){ w=c.width=c.offsetWidth*devicePixelRatio; h=c.height=c.offsetHeight*devicePixelRatio;
+    pts=Array.from({length:N()},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.35*devicePixelRatio,vy:(Math.random()-.5)*.35*devicePixelRatio}));
+  }
+  function draw(){
+    ctx.clearRect(0,0,w,h);
+    for(const p of pts){ p.x+=p.vx; p.y+=p.vy;
+      if(p.x<0||p.x>w)p.vx*=-1; if(p.y<0||p.y>h)p.vy*=-1; }
+    const D=140*devicePixelRatio;
+    for(let i=0;i<pts.length;i++){
+      for(let j=i+1;j<pts.length;j++){
+        const dx=pts[i].x-pts[j].x, dy=pts[i].y-pts[j].y, d=Math.hypot(dx,dy);
+        if(d<D){ const a=1-d/D;
+          const g=ctx.createLinearGradient(pts[i].x,pts[i].y,pts[j].x,pts[j].y);
+          g.addColorStop(0,'rgba(124,58,237,'+(a*.55)+')');
+          g.addColorStop(1,'rgba(236,72,153,'+(a*.55)+')');
+          ctx.strokeStyle=g; ctx.lineWidth=1*devicePixelRatio;
+          ctx.beginPath(); ctx.moveTo(pts[i].x,pts[i].y); ctx.lineTo(pts[j].x,pts[j].y); ctx.stroke(); }
+      }
+      ctx.fillStyle='rgba(255,255,255,.55)';
+      ctx.beginPath(); ctx.arc(pts[i].x,pts[i].y,1.6*devicePixelRatio,0,7); ctx.fill();
+    }
+    raf=requestAnimationFrame(draw);
+  }
+  size(); draw();
+  let to; window.addEventListener('resize',()=>{clearTimeout(to);to=setTimeout(size,180)});
+})();
+</script>
+</body>
+</html>
